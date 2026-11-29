@@ -1,0 +1,25 @@
+#contenedor-calculadora {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+#contenedor-calculadora div {
+  border: 1px solid black;
+}
+
+#id-resultado {
+  border: 1px solid red;
+  padding: 20px;
+}
+
+button {
+  padding: 20px;
+}
+
+main {
+  max-width: 30%;
+}
+
+body {
+  display: flex;
+}

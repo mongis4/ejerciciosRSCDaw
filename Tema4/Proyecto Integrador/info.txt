@@ -1,0 +1,23 @@
+
+Actividad
+nombre, minutosEstimados, tipo(lectura, ejercicio, estudio)
+
+
+proyecto-integrador/
+├── composite/
+│   ├── Activity.js        ← la hoja (como Task)
+│   ├── Module.js          ← el compuesto (como TaskGroup)
+│   └── Course.js          ← la raíz del árbol
+├── adapter/
+│   ├── LegacyActivityAPI.js
+│   └── LegacyActivityAdapter.js
+├── proxy/
+│   ├── CourseService.js   ← el servicio real (publicar / consultar)
+│   └── CourseProxy.js
+├── facade/                ← opcional, al final
+│   └── PublishingFacade.js
+├── tests.js               ← los 6 casos de prueba
+├── index.js               ← programa principal de ejemplo
+└── docs/
+    ├── diagrama.png       ← o .drawio, o un dibujo escaneado
+    └── explicacion.md     ← las 150–250 palabras y la alternativa descartada

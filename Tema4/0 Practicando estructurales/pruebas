@@ -1,0 +1,23 @@
+const stock = new Map(); // producto → unidades
+
+stock.set("manzanas", 5);
+
+// TODO: los métodos que necesite el patrón (decide tú los nombres)
+
+function vender(producto, cantidad) {
+  // TODO:
+  //  - si no hay unidades suficientes → Error("Stock insuficiente")
+  if (stock.get(producto) < cantidad) throw new Error("Stock insuficiente");
+  //  - restar la cantidad del stock
+  const stockProducto = stock.get(producto);
+  stock.set(producto, stockProducto - cantidad);
+  //  - si quedan MENOS de 3, avisar a todos con un objeto { producto, quedan }
+  if (stock.get(producto) < 3) {
+    return { producto: producto, quedan: stock.get(producto) };
+  }
+}
+
+console.log(stock.get("manzanas"));
+const resultado = vender("manzanas", 3);
+console.log(stock.get("manzanas"));
+console.log(resultado);
