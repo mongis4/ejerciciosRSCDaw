@@ -1,0 +1,6 @@
+body { font-family: sans-serif; text-align: center; }
+#tablero { display: grid; grid-template-columns: repeat(4, 80px); gap: 8px; justify-content: center; }
+.carta { height: 80px; font-size: 2rem; cursor: pointer; }
+.carta.acertada { background: #b7e4b0; cursor: default; }
+#ranking { display: inline-block; text-align: left; }
+dialog label { display: block; margin: 8px 0; }

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoviRent · Alquiler de vehículos eléctricos</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="cabecera-contenido">
+        <p class="etiqueta">DWEC · 2.º DAW</p>
+        <h1>MoviRent</h1>
+        <p>Gestiona la flota de bicis, patinetes y motos eléctricas.</p>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <!-- 1. Alta de vehículos -->
+      <section class="panel" aria-labelledby="tituloAlta">
+        <h2 id="tituloAlta">Dar de alta un vehículo</h2>
+        <form id="formVehiculo" class="formulario tres-columnas" novalidate>
+          <div>
+            <label for="codigoVehiculo">Código</label>
+            <input id="codigoVehiculo" type="text" placeholder="B-03" />
+          </div>
+          <div>
+            <label for="tipoVehiculo">Tipo</label>
+            <select id="tipoVehiculo">
+              <option value="">-- Elige un tipo --</option>
+              <option value="bici">Bici</option>
+              <option value="patinete">Patinete</option>
+              <option value="moto">Moto</option>
+            </select>
+          </div>
+          <div>
+            <label for="tarifaVehiculo">Tarifa por minuto, €</label>
+            <input
+              id="tarifaVehiculo"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="0.12"
+            />
+          </div>
+          <button id="btnCrearVehiculo" type="submit">Dar de alta</button>
+        </form>
+      </section>
+
+      <!-- 2. Vehículo activo y viajes -->
+      <div class="rejilla">
+        <section class="panel panel-destacado" aria-labelledby="tituloViaje">
+          <h2 id="tituloViaje">Registrar un viaje</h2>
+          <div class="formulario">
+            <div>
+              <label for="vehiculoSelect">Vehículo activo</label>
+              <select id="vehiculoSelect"></select>
+            </div>
+            <div class="dos-columnas">
+              <div>
+                <label for="minutosViaje">Minutos</label>
+                <input id="minutosViaje" type="number" min="1" step="1" placeholder="25" />
+              </div>
+              <div>
+                <label for="kmViaje">Kilómetros</label>
+                <input id="kmViaje" type="number" min="0" step="0.1" placeholder="6.5" />
+              </div>
+            </div>
+          </div>
+          <div class="acciones">
+            <button id="btnCalcularPrecio" type="button">Calcular precio</button>
+            <button id="btnRegistrarViaje" type="button">Registrar viaje</button>
+            <button id="btnTaller" type="button" class="secundario-azul">
+              Taller / Recargar
+            </button>
+          </div>
+          <output id="resultadoViaje" class="resultado" aria-live="polite"></output>
+        </section>
+
+        <!-- 3. Estadísticas -->
+        <section class="panel" aria-labelledby="tituloEstadisticas">
+          <h2 id="tituloEstadisticas">Estadísticas por tipo</h2>
+          <div id="estadisticas" class="estadisticas" aria-live="polite"></div>
+          <button id="btnEstadisticas" type="button">Actualizar estadísticas</button>
+        </section>
+      </div>
+
+      <!-- 4. Flota con filtro -->
+      <section class="panel" aria-labelledby="tituloFlota">
+        <h2 id="tituloFlota">Flota</h2>
+        <div class="barra-filtro">
+          <div>
+            <label for="criterioFiltro">Filtrar por</label>
+            <select id="criterioFiltro">
+              <option value="codigo">Código</option>
+              <option value="tipo">Tipo</option>
+              <option value="estado">Estado</option>
+            </select>
+          </div>
+          <div class="crece">
+            <label for="textoFiltro">Texto</label>
+            <input id="textoFiltro" type="search" placeholder="Escribe para filtrar…" />
+          </div>
+        </div>
+        <p id="avisoFiltro" class="aviso" aria-live="polite"></p>
+        <div id="listaVehiculos" class="lista-vehiculos"></div>
+      </section>
+
+      <!-- 5. Restablecer -->
+      <section class="panel zona-peligro">
+        <div>
+          <h2>Restablecer aplicación</h2>
+          <p>Elimina todos los cambios y recupera los datos iniciales.</p>
+        </div>
+        <button id="btnRestablecer" type="button" class="secundario">
+          Restablecer datos
+        </button>
+      </section>
+    </main>
+
+    <div id="mensaje" class="mensaje" role="status" aria-live="polite"></div>
+
+    <footer class="pie">2.º DAW · Desarrollo Web en Entorno Cliente</footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

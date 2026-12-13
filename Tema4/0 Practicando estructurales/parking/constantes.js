@@ -1,3 +1,3 @@
-const LIBRES = 10;
+const CAPACIDAD = 10;
 
-export { LIBRES };
+export { CAPACIDAD };

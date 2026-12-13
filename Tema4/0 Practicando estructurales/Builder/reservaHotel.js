@@ -3,10 +3,6 @@ class Reserva {
     this.cliente = builder.cliente;
     this.noches = builder.noches;
     this.extras = builder.extras;
-    /* this.desayuno = builder.desayuno;
-    this.parking = builder.parking;
-    this.camaExtra = builder.camaExtra;
-    this.salidaTardia = builder.salidaTardia; */
   }
   resumen() {
     const noches = this.noches > 1 ? "noches" : "noche";

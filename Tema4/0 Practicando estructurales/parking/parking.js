@@ -1,4 +1,4 @@
-import { LIBRES } from "./constantes.js";
+import { CAPACIDAD } from "./constantes.js";
 
 export class Parking {
   static instance = null;
@@ -6,7 +6,7 @@ export class Parking {
     if (Parking.instance !== null) {
       throw new Error("Usa Parking.getInstance()");
     }
-    this.libres = LIBRES;
+    this.capacidad = CAPACIDAD;
     this.vehiculos = new Map();
     this.tikets = [];
   }
@@ -21,7 +21,7 @@ export class Parking {
   entrar(matricula, tarifa, fecha) {
     if (this.vehiculos.has(matricula))
       throw new Error(`${matricula} ya está dentro`);
-    if (libres <= 0) throw new Error("Parking completo");
+    if (this.libres <= 0) throw new Error("Parking completo");
     const datos = { tarifa: tarifa, entrada: fecha };
     this.vehiculos.set(matricula, datos);
   }
@@ -30,10 +30,11 @@ export class Parking {
     if (!this.vehiculos.has(matricula))
       throw new Error(`${matricula} no está dentro`);
     const registroEntrada = this.vehiculos.get(matricula);
-    const minutos = fecha - registroEntrada.fecha / 60000;
-    const importe = tarifa * Math.trunc(minutos);
+    const minutos = Math.round(fecha - registroEntrada.entrada) / 60000;
+    const importe = registroEntrada.tarifa(minutos);
     const tiket = { matricula: matricula, minutos: minutos, importe: importe };
     this.tikets.push(tiket); //aqui deberas cambiar la accion para que la haga Strategy
+    this.vehiculos.delete(matricula);
     return tiket;
   }
 
@@ -45,13 +46,18 @@ export class Parking {
   }
 
   anularEntrada(matricula) {
-    //aqui tiene que entrar strategy tambien
+    if (his.vehiculos.has(matricula)) {
+      this.vehiculos.delete(matricula);
+    }
   }
 
-  anularSalida(matricula, datos) {}
+  anularSalida(matricula, datos) {
+    this.vehiculos.set(matricula, datos);
+    this.tikets.pop();
+  }
 
   get libres() {
-    return this.libres;
+    return this.capacidad - this.vehiculos.size;
   }
 
   get recaudacion() {

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Memory contrarreloj</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="main.js" type="module"></script>
+</head>
+<body>
+  <h1>Memory contrarreloj</h1>
+  <p>Jugador: <b id="jugador"></b> | Tiempo: <span id="tiempo">60</span> |
+     Parejas: <span id="parejas">0</span> | Fallos: <span id="fallos">0</span></p>
+  <div id="tablero"></div>
+  <h2>Top 5</h2>
+  <ol id="ranking"></ol>
+  <button id="btnBorrar">Borrar ranking</button>
+
+  <dialog id="dlgRegistro">
+    <form id="formRegistro">
+      <h2>Antes de jugar</h2>
+      <label>Nick <input id="nick" required></label>
+      <label>PIN <input id="pin" type="password" required></label>
+      <label>Repite el PIN <input id="pin2" type="password" required></label>
+      <button>Jugar</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlgFin">
+    <h2 id="finTitulo"></h2>
+    <p id="finTexto"></p>
+    <button id="btnOtra">Jugar otra vez</button>
+  </dialog>
+</body>
+</html>

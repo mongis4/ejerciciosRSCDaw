@@ -1,0 +1,44 @@
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#idContenedorPalabras {
+  min-height: 80vh;
+}
+
+input {
+  width: 90vw;
+}
+
+#idContenedorPalabras {
+  position: relative;
+  width: 100%;
+  min-height: 80vh;
+  overflow: hidden;
+}
+
+.click {
+  width: 100px;
+  position: absolute;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.clickOculto {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#dialogLogin {
+  max-width: 500px;
+}
+
+#dialogLogin input {
+  max-width: 400px;
+}
+
+#idMensajeLogin {
+  color: red;
+}

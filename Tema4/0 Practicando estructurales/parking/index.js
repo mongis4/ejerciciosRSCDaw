@@ -1,5 +1,8 @@
 import { Parking } from "./parking.js";
 import { tarifas } from "./tarifas.js";
+import { Barrera } from "./Barrera.js";
+import { Entrada } from "./entrada.js";
+import { Salida } from "./salida.js";
 
 const parking = Parking.getInstance();
 const barrera = new Barrera();

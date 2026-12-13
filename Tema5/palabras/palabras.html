@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <script src="palabras.js" type="module" defer></script>
+  </head>
+  <body>
+    <main>
+      <div id="idContenedorPalabras"></div>
+      <footer>
+        <input type="text" id="idInput" />
+        <br />
+        <p>
+          Usuario: <b id="idUserInfo"></b> Vidas:
+          <span id="idVidas"></span>
+        </p>
+        <p>
+          Acertadas = <span id="idAcertadas">0</span> Falladas =
+          <span id="idFalladas">0</span>
+          <button id="btnSalir">Logout</button>
+        </p>
+        <p>Total puntuación = <span id="idContador">0</span></p>
+      </footer>
+      <img id="idImgClick" class="clickOculto" src="click.png" alt="click" />
+
+      <dialog id="miDialog">
+        <h2>Fin de la partida!</h2>
+        <h2>Mejor puntuacion registrada en LocalStorage</h2>
+        <p id="pResultadosDialog"></p>
+        <button id="btnReiniciar">Reiniciar</button>
+      </dialog>
+      <dialog id="dialogLogin">
+        <h2>Bienvenido, regístrate</h2>
+        <label>Usuario: <input type="text" id="idUsuario" required /></label>
+        <label
+          >Contraseña: <input type="password" id="idContrasena" required
+        /></label>
+        <p id="idMensajeLogin"></p>
+        <button id="btnEmpezar">Empezar</button>
+      </dialog>
+    </main>
+  </body>
+</html>
