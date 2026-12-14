@@ -31,8 +31,7 @@ export function barajar() {
 export function pintarTablero(simbolos) {
   // Escribe aquí tu código
   tablero.innerHTML = "";
-  const simbolosDesordenados = barajar();
-  simbolosDesordenados.forEach((s) => {
+  simbolos.forEach((s) => {
     const boton = document.createElement("button");
     boton.textContent = "?";
     boton.dataset.simbolo = s;
@@ -46,6 +45,12 @@ export function pintarTablero(simbolos) {
 // llama a alPulsar(carta). Los clicks en los huecos se ignoran.
 export function escucharTablero(alPulsar) {
   // Escribe aquí tu código
+  tablero.addEventListener("click", (event) => {
+    const carta = event.target;
+    if (event.target.matches("button.carta")) {
+      alPulsar(carta);
+    }
+  });
 }
 
 // COMPLETAS

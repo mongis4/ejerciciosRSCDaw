@@ -20,12 +20,25 @@ let fallos = 0;
 let racha = 0; // fallos seguidos
 let idEspera; // setTimeout que vuelve a tapar
 
-pintarTablero();
-
 // TODO 11: deja TODO como al principio (variables, textos, tablero nuevo,
 // temporizador de 60 s). Ojo: puede quedar algo pendiente de la partida anterior.
 function nuevaPartida() {
   // Escribe aquí tu código
+  primera = null;
+  bloqueado = false;
+  parejas = 0;
+  document.getElementById("parejas").textContent = 0;
+  fallos = 0;
+  document.getElementById("fallos").textContent = 0;
+  racha = 0;
+  clearTimeout(idEspera);
+  pintarTablero(barajar());
+  iniciar(
+    60,
+    (s) =>
+      (document.getElementById("tiempo").textContent = `Quedan ${s} segundos`),
+    () => terminar(true),
+  );
 }
 
 // TODO 12: lógica del turno.
@@ -36,6 +49,47 @@ function nuevaPartida() {
 //  - 3 fallos SEGUIDOS restan 5 segundos (un acierto reinicia la racha)
 function jugar(carta) {
   // Escribe aquí tu código
+  if (
+    !bloqueado &&
+    primera !== carta &&
+    !carta.classList.contains("acertada")
+  ) {
+    destapar(carta);
+    if (primera === null) {
+      primera = carta;
+    } else {
+      if (primera.dataset.simbolo === carta.dataset.simbolo) {
+        carta.classList.add("acertada");
+        primera.classList.add("acertada");
+        primera = null;
+        parejas++;
+        document.getElementById("parejas").textContent = parejas;
+        racha = 0;
+        if (parejas === 8) {
+          parar();
+          terminar(true);
+        }
+      } else {
+        setTimeout(() => {
+          tapar(primera);
+          tapar(carta);
+          primera = null;
+          bloqueado = false;
+        }, 1000);
+        racha++;
+        fallos++;
+        document.getElementById("fallos").textContent = fallos;
+
+        if (racha === 3) {
+          penalizar(5);
+          racha = 0;
+        }
+        bloqueado = true;
+        carta.classList.add("carta");
+        primera.classList.add("carta");
+      }
+    }
+  }
 }
 
 // TODO 13: para el tiempo, impide seguir jugando, calcula los puntos
@@ -43,8 +97,33 @@ function jugar(carta) {
 // repinta el ranking y muestra dlgFin con "Has ganado" o "Tiempo agotado".
 function terminar(ganado) {
   // Escribe aquí tu código
+  parar();
+  const puntos = Math.max(restantes() * 10 + parejas * 50 - fallos * 5, 0);
+  ranking.anotar(jugador, puntos);
+  ranking.pintar();
+  if (ganado) {
+    document.getElementById("finTitulo").textContent = "Has ganado!";
+  } else {
+    document.getElementById("finTitulo").textContent = "Tiempo agotado!";
+  }
+  document.getElementById("finTexto").textContent = `Puntos totales: ${puntos}`;
+  bloqueado = true;
+  dlgFin.showModal();
 }
 
 // TODO 14: conecta todo: pinta el ranking, escucha el tablero, los dos botones
 // (#btnOtra y #btnBorrar) y pide el registro. La partida empieza DESPUÉS de registrarse.
 // Escribe aquí tu código
+
+escucharTablero(jugar);
+document.getElementById("btnOtra").addEventListener("click", () => {
+  document.getElementById("dlgFin").close();
+  nuevaPartida();
+});
+document.getElementById("btnBorrar").addEventListener("click", ranking.borrar);
+ranking.pintar();
+pedirRegistro((nick) => {
+  jugador = nick;
+  document.getElementById("jugador").textContent = `${jugador}`;
+  nuevaPartida();
+});

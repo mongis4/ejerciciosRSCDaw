@@ -34,3 +34,26 @@ console.log("Desordenados");
 barajados.forEach((s) => {
   console.log(s);
 });
+
+function filtrar(nick, puntos) {
+  const entradas = [
+    { nick: "cristiano", puntos: 22 },
+    { nick: "messi", puntos: 18 },
+    { nick: "neymar", puntos: 15 },
+    { nick: "mbappe", puntos: 20 },
+    { nick: "haaland", puntos: 17 },
+    { nick: "vinicius", puntos: 19 },
+    { nick: "modric", puntos: 12 },
+    { nick: "pedri", puntos: 14 },
+  ];
+  entradas.push({ nick: nick, puntos: puntos });
+  const ordenadas = [...entradas].sort((a, b) => b.puntos - a.puntos);
+  const soloCinco = [...ordenadas].slice(0, 5);
+  return soloCinco;
+}
+
+const resultadoFiltrar = filtrar("pepon", 55);
+
+resultadoFiltrar.forEach((r) => {
+  console.log(`${r.nick} - ${r.puntos}`);
+});
