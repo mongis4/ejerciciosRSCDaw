@@ -35,9 +35,8 @@ function nuevaPartida() {
   pintarTablero(barajar());
   iniciar(
     60,
-    (s) =>
-      (document.getElementById("tiempo").textContent = `Quedan ${s} segundos`),
-    () => terminar(true),
+    (s) => (document.getElementById("tiempo").textContent = s),
+    () => terminar(false), // tiempo agotado = perdido
   );
 }
 
@@ -66,27 +65,29 @@ function jugar(carta) {
         document.getElementById("parejas").textContent = parejas;
         racha = 0;
         if (parejas === 8) {
-          parar();
           terminar(true);
         }
       } else {
-        setTimeout(() => {
+        bloqueado = true;
+        fallos++;
+        racha++;
+        document.getElementById("fallos").textContent = fallos;
+
+        idEspera = setTimeout(() => {
           tapar(primera);
           tapar(carta);
           primera = null;
           bloqueado = false;
         }, 1000);
-        racha++;
-        fallos++;
-        document.getElementById("fallos").textContent = fallos;
 
         if (racha === 3) {
-          penalizar(5);
           racha = 0;
+          const quedan = penalizar(5);
+          document.getElementById("tiempo").textContent = quedan;
+          if (quedan === 0) {
+            terminar(false);
+          }
         }
-        bloqueado = true;
-        carta.classList.add("carta");
-        primera.classList.add("carta");
       }
     }
   }
@@ -101,7 +102,7 @@ function terminar(ganado) {
   const puntos = Math.max(restantes() * 10 + parejas * 50 - fallos * 5, 0);
   ranking.anotar(jugador, puntos);
   ranking.pintar();
-  if (ganado) {
+  if (ganado && restantes() > 0) {
     document.getElementById("finTitulo").textContent = "Has ganado!";
   } else {
     document.getElementById("finTitulo").textContent = "Tiempo agotado!";

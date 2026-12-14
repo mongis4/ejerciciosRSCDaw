@@ -1,0 +1,43 @@
+body {
+  font-family: sans-serif;
+  text-align: center;
+  user-select: none;
+}
+#bandeja,
+#contenedores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+#bandeja {
+  min-height: 90px;
+  margin-bottom: 30px;
+}
+.residuo {
+  font-size: 3rem;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: grab;
+}
+.residuo.seleccionado {
+  border-color: #06c;
+  background: #e3f0ff;
+}
+.contenedor {
+  width: 130px;
+  height: 130px;
+  border: 3px dashed #777;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+.contenedor.encima {
+  background: #d8f3d0;
+  border-style: solid;
+}
+#ayuda,
+#mensaje {
+  min-height: 1.5em;
+}
