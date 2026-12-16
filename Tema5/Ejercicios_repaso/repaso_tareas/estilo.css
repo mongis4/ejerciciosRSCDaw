@@ -1,0 +1,4 @@
+body { font-family: sans-serif; max-width: 400px; margin: 30px auto; }
+input { width: 100%; box-sizing: border-box; padding: 8px; }
+li { padding: 6px 4px; cursor: pointer; }
+li.hecha { text-decoration: line-through; color: #888; }

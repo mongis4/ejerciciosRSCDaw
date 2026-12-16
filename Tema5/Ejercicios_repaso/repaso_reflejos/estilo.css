@@ -1,0 +1,6 @@
+body { font-family: sans-serif; text-align: center; }
+#caja { width: 220px; height: 220px; margin: 20px auto; border-radius: 16px; background: #999; cursor: pointer; }
+#caja[data-estado="espera"] { background: #c0392b; }
+#caja[data-estado="ya"] { background: #27ae60; }
+#top { display: inline-block; text-align: left; }
+#mensaje { min-height: 1.5em; font-weight: bold; }

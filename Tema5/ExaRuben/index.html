@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro Médico SaludRioja — Gestión de Recepción y Citas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-container">
+      <h1>🏥 Centro Médico SaludRioja</h1>
+      <p class="subtitulo">Panel de Recepción, Admisión de Pacientes y Control de Citas</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- FORMULARIO DE ADMISIÓN DE CITAS -->
+    <section class="panel-card">
+      <h2>📝 Admisión de Citas en Mostrador</h2>
+      <p class="section-desc">Introduce los datos del paciente para registrar su cita. La validación se ejecuta en tiempo real.</p>
+      
+      <form id="formCita" class="formulario-cita" novalidate>
+        
+        <!-- Campo 1: Código de Paciente con Regex -->
+        <div class="form-group">
+          <label for="codigoPaciente">Código de Paciente (PAC-XXXXX):</label>
+          <input type="text" id="codigoPaciente" placeholder="Ej: PAC-10482" required>
+          <span class="error-msg" id="errorCodigo">Formato obligatorio: 'PAC-' seguido de 5 dígitos numéricos.</span>
+        </div>
+
+        <!-- Campo 2: Nombre Completo -->
+        <div class="form-group">
+          <label for="nombrePaciente">Nombre y Apellidos:</label>
+          <input type="text" id="nombrePaciente" placeholder="Ej: Carmen Navarro Ruiz" required>
+          <span class="error-msg" id="errorNombre">El nombre debe tener al menos 3 caracteres no vacíos.</span>
+        </div>
+
+        <!-- Campo 3: Especialidad Médica -->
+        <div class="form-group">
+          <label for="especialidad">Especialidad Médica:</label>
+          <select id="especialidad" required>
+            <option value="" disabled selected>Selecciona especialidad...</option>
+            <option value="Medicina General">Medicina General</option>
+            <option value="Pediatría">Pediatría</option>
+            <option value="Traumatología">Traumatología</option>
+            <option value="Dermatología">Dermatología</option>
+          </select>
+          <span class="error-msg" id="errorEspecialidad">Debes seleccionar una especialidad médica.</span>
+        </div>
+
+        <!-- Campo 4: Prioridad / Urgencia -->
+        <div class="form-group form-group-checkbox">
+          <label class="checkbox-label">
+            <input type="checkbox" id="checkUrgente">
+            <span>Marcar como Atención Preferente / Urgente</span>
+          </label>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="form-actions">
+          <button type="submit" id="btnRegistrar" class="btn btn-primary">➕ Registrar Cita</button>
+          <button type="button" id="btnLimpiar" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+
+      <p class="hint-shortcut">💡 <strong>Atajo de teclado:</strong> Pulsa la tecla <kbd>Escape</kbd> en cualquier momento para cancelar y limpiar el formulario.</p>
+    </section>
+
+    <!-- LISTADO DINÁMICO DE CITAS EN ESPERA -->
+    <section class="panel-card">
+      <div class="table-header">
+        <h2>📋 Sala de Espera y Turnos del Día</h2>
+        <span class="badge badge-info" id="contadorCitas">Total en lista: 0</span>
+      </div>
+
+      <div class="table-container">
+        <table id="tablaCitas" class="tabla-citas">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Paciente</th>
+              <th>Especialidad</th>
+              <th>Prioridad</th>
+              <th>Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTablaCitas">
+            <!-- Las filas se insertarán dinámicamente con JavaScript -->
+          </tbody>
+        </table>
+
+        <!-- Mensaje cuando la tabla está vacía -->
+        <div id="mensajeVacio" class="mensaje-vacio">
+          <p>No hay pacientes citados en la sala de espera actualmente.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Desarrollo Web en Entorno Cliente — Examen Práctico UT4 y UT5 — IES Comercio</p>
+  </footer>
+
+  <script src="ejercicio2.js"></script>
+</body>
+</html>

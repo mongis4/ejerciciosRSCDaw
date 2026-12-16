@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pizzería</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="main.js" type="module"></script>
+</head>
+<body>
+  <h1>Pizzería</h1>
+  <p>Jugador: <b id="jugador">-</b> | Tiempo: <b id="tiempo">90</b> | Servidas: <b id="servidas">0</b> |
+     Vidas: <b id="vidas">3</b> | Puntos: <b id="puntos">0</b></p>
+
+  <h2>Pedidos <small>(click para elegir uno)</small></h2>
+  <div id="pedidos"></div>
+
+  <h2>Ingredientes <small>(arrástralos a la pizza)</small></h2>
+  <div id="estante"></div>
+  <p id="ayuda"></p>
+
+  <h2>Tu pizza <small>(click derecho en un ingrediente para quitarlo)</small></h2>
+  <div id="pizza"></div>
+  <p id="mensaje"></p>
+  <p>
+    <button id="btnServir">Servir (Enter)</button>
+    <button id="btnVaciar">Vaciar (Esc)</button>
+    <button id="btnReiniciar">Reiniciar partida</button>
+  </p>
+
+  <h2>Top 5</h2>
+  <ol id="ranking"></ol>
+  <button id="btnBorrar">Borrar ranking</button>
+
+  <dialog id="dlgRegistro">
+    <form id="formRegistro">
+      <h2>Nuevo pizzero</h2>
+      <label>Nick <input id="nick" required></label>
+      <label>PIN <input id="pin" type="password" required></label>
+      <label>Repite el PIN <input id="pin2" type="password" required></label>
+      <button>Entrar</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlgFin">
+    <h2>Fin del turno</h2>
+    <p id="finTexto"></p>
+    <button id="btnOtra">Otra partida</button>
+  </dialog>
+</body>
+</html>

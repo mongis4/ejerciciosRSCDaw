@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Parking exprés</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="main.js" type="module"></script>
+</head>
+<body>
+  <h1>Parking exprés</h1>
+  <p>Empleado: <b id="jugador">-</b> | Tiempo: <span id="tiempo">90</span> |
+     Vidas: <span id="vidas">3</span> | Caja: <span id="caja">0</span> €</p>
+  <p id="aviso"></p>
+
+  <h2>Cola de entrada (máx. 5)</h2>
+  <div id="cola"></div>
+
+  <h2>Plazas (click derecho para cobrar y liberar)</h2>
+  <div id="parking"></div>
+
+  <h2>Top 5</h2>
+  <ol id="ranking"></ol>
+  <button id="btnBorrar">Borrar ranking</button>
+
+  <dialog id="dlgRegistro">
+    <form id="formRegistro">
+      <h2>Fichar</h2>
+      <label>Nick <input id="nick" required></label>
+      <label>Código de empleado <input id="codigo" placeholder="AB-123" required></label>
+      <label>Turno
+        <select id="turno" required>
+          <option value="">Elige...</option>
+          <option value="mañana">Mañana</option>
+          <option value="tarde">Tarde</option>
+        </select>
+      </label>
+      <button>Empezar turno</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlgFin">
+    <h2 id="finTitulo"></h2>
+    <p id="finTexto"></p>
+    <button id="btnOtra">Otro turno</button>
+  </dialog>
+</body>
+</html>

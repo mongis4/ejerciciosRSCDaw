@@ -1,0 +1,28 @@
+<ul>
+  <li data-nombre="Manzana" data-precio="2">Manzana</li>
+  <li data-nombre="Pera" data-precio="3">Pera</li>
+  <li data-nombre="Mango" data-precio="5">Mango</li>
+</ul>
+
+<script>
+  // 1. Seleccionar todos
+  const items = document.querySelectorAll("li");
+
+  // 2. Imprimir sus datos
+  items.forEach((li) => console.log(li.dataset.nombre, li.dataset.precio));
+
+  // 3. Modificar datos (sube 1 € cada uno)
+  items.forEach((li) => {
+    li.dataset.precio = Number(li.dataset.precio) + 1;
+    li.textContent = `${li.dataset.nombre}: ${li.dataset.precio} €`;
+  });
+
+  // 4. Pasar a array
+  const array = [...items];
+
+  // 5. map, filter, find, reduce
+  console.log(array.map((li) => li.dataset.nombre)); // los 3 nombres
+  console.log(array.filter((li) => Number(li.dataset.precio) > 3)); // Pera y Mango
+  console.log(array.find((li) => li.dataset.nombre === "Pera")); // el li de Pera
+  console.log(array.reduce((s, li) => s + Number(li.dataset.precio), 0)); // 13
+</script>
