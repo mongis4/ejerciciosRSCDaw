@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eco de Colores</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Eco de <em>Colores</em></h1>
+      <span id="status-badge" class="status-badge">EN ESPERA</span>
+    </header>
+
+    <form id="alias-form" class="alias-form" novalidate>
+      <label for="alias-input">Tu alias</label>
+      <div class="alias-row">
+        <input id="alias-input" type="text" autocomplete="off" maxlength="20" placeholder="Ej. Ana_92">
+        <button id="start-button" class="button primary" type="submit" disabled>Jugar</button>
+      </div>
+      <p id="alias-help" class="help">Escribe un alias de 3 a 12 caracteres.</p>
+    </form>
+
+    <section class="scoreboard" aria-label="Marcador">
+      <div class="metric"><span>RONDA</span><strong id="round-display">0 / 5</strong></div>
+      <div class="metric"><span>VIDAS</span><strong id="lives-display">&#9829;&#9829;&#9829;</strong></div>
+      <div class="metric"><span>PUNTOS</span><strong id="score-display">0</strong></div>
+    </section>
+    <div class="track"><div id="progress-bar"></div></div>
+    <p id="message" class="message" aria-live="polite">Escribe tu alias y pulsa Jugar.</p>
+
+    <section id="pads" class="pads" aria-label="Colores">
+      <button type="button" class="pad" data-color="rojo" aria-label="Rojo" disabled><kbd>1</kbd></button>
+      <button type="button" class="pad" data-color="azul" aria-label="Azul" disabled><kbd>2</kbd></button>
+      <button type="button" class="pad" data-color="verde" aria-label="Verde" disabled><kbd>3</kbd></button>
+      <button type="button" class="pad" data-color="amarillo" aria-label="Amarillo" disabled><kbd>4</kbd></button>
+    </section>
+
+    <aside class="ranking">
+      <h2>Mejores puntuaciones</h2>
+      <ol id="ranking-list"></ol>
+    </aside>
+  </main>
+
+  <div id="result-modal" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <h2 id="result-title">Fin</h2>
+      <p id="result-message"></p>
+      <p id="result-score" class="result-score"></p>
+      <button id="play-again-button" type="button" class="button primary">Jugar otra vez</button>
+    </section>
+  </div>
+</body>
+</html>
