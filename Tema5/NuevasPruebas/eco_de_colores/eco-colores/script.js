@@ -30,7 +30,7 @@ let temporizadores = []; // ids de los setTimeout de la secuencia en curso
  */
 function ampliarSecuencia(secuencia, random = Math.random) {
   // TODO 1
-  const arrayNuevo = [...secuencia];
+  let arrayNuevo = [...secuencia];
   const pos = Math.floor(random() * COLORES.length);
   arrayNuevo.push(COLORES[pos]);
   return arrayNuevo;
@@ -45,17 +45,17 @@ function ampliarSecuencia(secuencia, random = Math.random) {
  */
 function evaluarEntrada(secuencia, entrada) {
   // TODO 2
-  const copiaSecuencia = [...secuencia];
-  const copiaEntrada = [...entrada];
-
-  if (copiaSecuencia.length !== copiaEntrada.length) {
-    return "parcial";
-  }
-  for (let i = 0; i < copiaEntrada.length; i++) {
-    if (copiaSecuencia[i] !== copiaEntrada[i]) {
+  if (entrada.length > secuencia.length) return "error";
+  for (let i = 0; i < entrada.length; i++) {
+    if (secuencia[i] !== entrada[i]) {
       return "error";
     }
   }
+
+  if (secuencia.length !== entrada.length) {
+    return "parcial";
+  }
+
   return "completa";
 }
 
@@ -92,8 +92,8 @@ function aliasValido(texto) {
  */
 function mejorarRanking(ranking, nombre, puntos) {
   // TODO 5
+  if (puntos <= 0) return [...ranking];
   const copiaRanking = [...ranking];
-  if (puntos <= 0) return copiaRanking;
   copiaRanking.push({ nombre: nombre, puntos: puntos });
   copiaRanking.sort((a, b) => b.puntos - a.puntos);
   return copiaRanking.slice(0, MAX_RANKING);
@@ -132,13 +132,13 @@ if (typeof document !== "undefined") {
   function validarAlias() {
     // TODO 6
     const valido = aliasValido(inputAlias.value);
-    const alias = inputAlias.value;
+    const alias = inputAlias.value.trim();
     if (alias.length <= 0) {
       inputAlias.classList.remove("invalid");
       inputAlias.classList.remove("valid");
       document.getElementById("alias-help").textContent = "vacio";
       actualizarControles();
-      return;
+      return false;
     }
     if (!valido) {
       inputAlias.classList.remove("valid");
@@ -164,15 +164,55 @@ if (typeof document !== "undefined") {
    */
   function actualizarControles() {
     // TODO 7
+
+    let spanFase = document.getElementById("status-badge");
     const btnStart = document.getElementById("start-button");
     const esValido = aliasValido(inputAlias.value);
-    if (!esValido) {
-      btnStart.disabled = true;
-      return;
+    const enPartida = fase === "mostrando" || fase === "jugando";
+
+    if (fase === "jugando") {
+      pads.forEach((p) => {
+        p.disabled = false;
+      });
+    } else {
+      pads.forEach((p) => {
+        p.disabled = true;
+      });
     }
-    if (esValido) {
+
+    if (enPartida) {
+      inputAlias.disabled = true;
+    } else {
+      inputAlias.disabled = false;
+    }
+
+    if (enPartida || !esValido) {
+      btnStart.disabled = true;
+    } else {
       btnStart.disabled = false;
     }
+
+    if (fase === "jugando") {
+      spanFase.classList.add("active");
+    } else {
+      spanFase.classList.remove("active");
+    }
+
+    let estado = "";
+    switch (fase) {
+      case "espera":
+        estado = "EN ESPERA";
+        break;
+      case "mostrando":
+        estado = "MIRA";
+        break;
+      case "jugando":
+        estado = "TU TURNO";
+        break;
+      case "fin":
+        estado = "FINALIZADA";
+    }
+    spanFase.textContent = estado;
   }
 
   /** Pinta el marcador a partir del estado.
@@ -185,6 +225,34 @@ if (typeof document !== "undefined") {
    */
   function mostrarMarcador() {
     // TODO 8
+    const spanRondas = document.getElementById("round-display");
+    const textoRonda = `${ronda} / ${RONDAS_VICTORIA}`;
+    spanRondas.textContent = textoRonda;
+
+    const divCorazones = document.getElementById("lives-display");
+    let contarVidas = vidas;
+    let textoCorazones = "";
+    for (let i = 0; i < VIDAS_INICIALES; i++) {
+      if (contarVidas > 0) {
+        textoCorazones += "\u2665";
+      } else {
+        textoCorazones += "\u2661";
+      }
+      contarVidas--;
+    }
+    divCorazones.textContent = textoCorazones;
+
+    const strongScore = document.getElementById("score-display");
+    strongScore.textContent = puntos;
+
+    const divProgressBar = document.getElementById("progress-bar");
+    let porcentajeBarra = 0;
+    if (secuencia.length > 0) {
+      porcentajeBarra = Math.round(
+        (entradaJugador.length * 100) / secuencia.length,
+      );
+    }
+    divProgressBar.style.width = `${porcentajeBarra}%`;
   }
 
   /** Ilumina el pad de ese color: le pone la clase "lit" y se la quita
@@ -192,6 +260,13 @@ if (typeof document !== "undefined") {
    */
   function iluminar(color) {
     // TODO 9
+    const pad = pads.find((p) => p.dataset.color === color);
+    if (!pad) return;
+
+    pad.classList.add("lit");
+    setTimeout(() => {
+      pad.classList.remove("lit");
+    }, LUZ_MS);
   }
 
   /** Enseña la secuencia al jugador.
@@ -207,6 +282,29 @@ if (typeof document !== "undefined") {
    */
   function mostrarSecuencia() {
     // TODO 10
+    cancelarSecuencia();
+    fase = "mostrando";
+    entradaJugador = [];
+
+    actualizarControles();
+    mostrarMarcador();
+
+    document.getElementById("message").textContent = "Memoriza la secuencia...";
+
+    secuencia.forEach((color, i) => {
+      const id = setTimeout(() => iluminar(color), (i + 1) * PASO_MS);
+      temporizadores.push(id);
+    });
+    const idFinal = setTimeout(
+      () => {
+        fase = "jugando";
+        actualizarControles();
+        document.getElementById("message").textContent =
+          "Tu turno: repite la secuencia.";
+      },
+      (secuencia.length + 1) * PASO_MS,
+    );
+    temporizadores.push(idFinal);
   }
 
   /** Pasa a la ronda siguiente: ronda + 1, secuencia con un color mas
@@ -214,6 +312,9 @@ if (typeof document !== "undefined") {
    */
   function siguienteRonda() {
     // TODO 11
+    ronda++;
+    secuencia = ampliarSecuencia(secuencia);
+    mostrarSecuencia();
   }
 
   /** El jugador pulsa un color (con raton o teclado).
@@ -229,6 +330,30 @@ if (typeof document !== "undefined") {
    */
   function pulsarPad(color) {
     // TODO 12
+    if (fase !== "jugando") return;
+    entradaJugador.push(color);
+    iluminar(color);
+    const resultado = evaluarEntrada(secuencia, entradaJugador);
+    switch (resultado) {
+      case "parcial":
+        mostrarMarcador();
+        break;
+      case "error":
+        vidas--;
+        if (vidas === 0) {
+          mostrarMarcador();
+          finalizarPartida("derrota");
+        } else {
+          mostrarSecuencia();
+        }
+        break;
+      case "completa":
+        puntos += calcularPuntos(ronda, vidas);
+        mostrarMarcador();
+        ronda === RONDAS_VICTORIA
+          ? finalizarPartida("victoria")
+          : siguienteRonda();
+    }
   }
 
   /** Evento keydown del documento. Las teclas "1" a "4" equivalen a pulsar
@@ -238,6 +363,26 @@ if (typeof document !== "undefined") {
    */
   function manejarTecla(evento) {
     // TODO 13
+    if (evento.target === inputAlias) return;
+    const tecla = Number.parseInt(evento.key);
+    let color = "";
+    switch (tecla) {
+      case 1:
+        color = COLORES[0];
+        break;
+      case 2:
+        color = COLORES[1];
+        break;
+      case 3:
+        color = COLORES[2];
+        break;
+      case 4:
+        color = COLORES[3];
+        break;
+      default:
+        return;
+    }
+    pulsarPad(color);
   }
 
   /** Lee de localStorage (clave STORAGE_KEY) el ranking guardado como JSON.
@@ -245,6 +390,8 @@ if (typeof document !== "undefined") {
    */
   function leerRanking() {
     // TODO 14
+    const rankingTexto = localStorage.getItem(STORAGE_KEY);
+    return rankingTexto ? JSON.parse(rankingTexto) : [];
   }
 
   /** Anade la puntuacion al ranking (usa mejorarRanking) y lo guarda en
@@ -252,6 +399,8 @@ if (typeof document !== "undefined") {
    */
   function guardarRanking(nombre, puntos) {
     // TODO 15
+    const ranking = mejorarRanking(leerRanking(), nombre, puntos);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(ranking));
   }
 
   /** Pinta el ranking dentro de #ranking-list (un <ol>).
@@ -262,6 +411,30 @@ if (typeof document !== "undefined") {
    */
   function pintarRanking() {
     // TODO 16
+    const olRanking = document.getElementById("ranking-list");
+    olRanking.innerHTML = "";
+    const rankingActual = leerRanking();
+
+    if (rankingActual.length === 0) {
+      const liVacio = document.createElement("li");
+      liVacio.textContent = "Aun no hay puntuaciones";
+      liVacio.classList.add("empty");
+      olRanking.appendChild(liVacio);
+    } else {
+      rankingActual.forEach((entrada) => {
+        const fila = document.createElement("li");
+        fila.classList.add("ranking-row");
+        const nombre = document.createElement("span");
+        nombre.classList.add("name");
+        nombre.textContent = entrada.nombre;
+        const pts = document.createElement("span");
+        pts.classList.add("points");
+        pts.textContent = entrada.puntos;
+        fila.appendChild(nombre);
+        fila.appendChild(pts);
+        olRanking.appendChild(fila);
+      });
+    }
   }
 
   /** Termina la partida. resultado: "victoria" o "derrota".
@@ -274,6 +447,25 @@ if (typeof document !== "undefined") {
    */
   function finalizarPartida(resultado) {
     // TODO 17
+    if (fase === "fin") return;
+    fase = "fin";
+    cancelarSecuencia();
+    guardarRanking(jugador, puntos);
+    pintarRanking();
+    actualizarControles();
+
+    if (resultado === "victoria") {
+      document.getElementById("result-title").textContent =
+        "Memoria de elefante";
+      document.getElementById("result-message").textContent =
+        "Has completado todas las rondas.";
+    } else {
+      document.getElementById("result-title").textContent = "Sin vidas";
+      document.getElementById("result-message").textContent =
+        "Has llegado hasta la ronda " + ronda + ".";
+    }
+    document.getElementById("result-score").textContent = `${puntos} puntos`;
+    document.getElementById("result-modal").hidden = false;
   }
 
   /** Evento submit del formulario (y clic en "Jugar otra vez").
@@ -286,6 +478,17 @@ if (typeof document !== "undefined") {
    */
   function iniciarPartida(evento) {
     // TODO 18
+    evento.preventDefault();
+    if (!validarAlias()) return;
+    cancelarSecuencia();
+    jugador = inputAlias.value.trim();
+    secuencia = [];
+    entradaJugador = [];
+    ronda = 0;
+    vidas = VIDAS_INICIALES;
+    puntos = 0;
+    document.getElementById("result-modal").hidden = true;
+    siguienteRonda();
   }
 
   // Los escuchadores ya estan conectados: no hace falta modificar el HTML.
@@ -300,4 +503,6 @@ if (typeof document !== "undefined") {
   // La interfaz comienza en estado de espera. Inicializar aqui lo necesario.
   pintarRanking();
   // TODO: llamar a las funciones de visualizacion inicial que se necesiten.
+  validarAlias();
+  mostrarMarcador();
 }

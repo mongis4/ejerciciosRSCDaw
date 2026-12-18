@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cazaminas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Caza<em>minas</em></h1>
+      <span id="estado-badge" class="status-badge">EN ESPERA</span>
+    </header>
+
+    <section class="controles">
+      <div class="campo">
+        <label for="nivel-select">NIVEL</label>
+        <select id="nivel-select">
+          <option value="facil">Facil (6x6 · 5 minas)</option>
+          <option value="medio" selected>Medio (8x8 · 10 minas)</option>
+          <option value="dificil">Dificil (10x10 · 20 minas)</option>
+        </select>
+      </div>
+      <button id="reiniciar-button" class="button" type="button">Nueva partida</button>
+    </section>
+
+    <section class="marcadores" aria-label="Marcadores">
+      <div class="metric"><span>MINAS</span><strong id="minas-display">10</strong></div>
+      <div class="metric"><span>TIEMPO</span><strong id="tiempo-display">0 s</strong></div>
+    </section>
+
+    <div id="tablero" class="tablero" aria-label="Tablero"></div>
+
+    <div id="resultado" class="resultado" hidden>
+      <strong id="resultado-titulo"></strong>
+      <p id="resultado-texto"></p>
+    </div>
+
+    <p class="ayuda"><b>Clic izquierdo</b> abre · <b>clic derecho</b> pone o quita bandera · <kbd>R</kbd> reinicia · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> cambian de nivel</p>
+  </main>
+</body>
+</html>
