@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mendi Rutas · Ejercicio de arrays y DOM</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="cabecera">
+        <h1>⛰️ Mendi Rutas</h1>
+
+        <div class="ajustes">
+            <label for="rangoTamano">
+                Tamaño tarjetas: <span id="valorTamano">260</span>px
+            </label>
+            <input type="range" id="rangoTamano" min="200" max="400" step="10" value="260">
+
+            <button type="button" id="btnModo">🌙 Modo oscuro</button>
+        </div>
+    </header>
+
+    <main class="layout">
+
+        <!-- ============ PANEL LATERAL ============ -->
+        <aside class="panel">
+
+            <!-- FILTROS -->
+            <section class="bloque">
+                <h2>Filtros</h2>
+
+                <label for="filtroTexto">Buscar por nombre</label>
+                <input type="text" id="filtroTexto" placeholder="Ej: gorbea">
+
+                <label for="filtroProvincia">Provincia</label>
+                <select id="filtroProvincia">
+                    <option value="todas">Todas</option>
+                    <option value="Araba">Araba</option>
+                    <option value="Bizkaia">Bizkaia</option>
+                    <option value="Gipuzkoa">Gipuzkoa</option>
+                    <option value="Nafarroa">Nafarroa</option>
+                </select>
+
+                <label for="filtroDificultad">Dificultad</label>
+                <select id="filtroDificultad">
+                    <option value="todas">Todas</option>
+                    <option value="facil">Fácil</option>
+                    <option value="media">Media</option>
+                    <option value="dificil">Difícil</option>
+                </select>
+
+                <label for="filtroKmMax">
+                    Km máximos: <span id="valorKmMax">30</span>
+                </label>
+                <input type="range" id="filtroKmMax" min="0" max="30" step="1" value="30">
+
+                <label class="check">
+                    <input type="checkbox" id="filtroPendientes">
+                    Solo rutas pendientes
+                </label>
+
+                <label for="orden">Ordenar por</label>
+                <select id="orden">
+                    <option value="nombre">Nombre (A-Z)</option>
+                    <option value="km">Km (menos a más)</option>
+                    <option value="desnivel">Desnivel (más a menos)</option>
+                    <option value="valoracion">Valoración (mejor primero)</option>
+                </select>
+
+                <p class="subtitulo">Etiquetas</p>
+                <div id="etiquetas" class="etiquetas">
+                    <!-- Aquí se pintan los chips de etiquetas (TODO 12) -->
+                </div>
+
+                <button type="button" id="btnLimpiar" class="btn-secundario">Limpiar filtros</button>
+            </section>
+
+            <!-- ESTADÍSTICAS -->
+            <section class="bloque">
+                <h2>Estadísticas</h2>
+                <ul id="estadisticas" class="estadisticas">
+                    <!-- Aquí se pintan las estadísticas (TODO 10) -->
+                </ul>
+
+                <p class="subtitulo">Rutas por provincia</p>
+                <div id="graficoProvincias" class="grafico">
+                    <!-- Aquí se pinta el gráfico de barras (TODO 11) -->
+                </div>
+            </section>
+
+            <!-- FORMULARIO -->
+            <section class="bloque">
+                <h2>Añadir ruta</h2>
+                <form id="formRuta">
+                    <label for="nuevoNombre">Nombre</label>
+                    <input type="text" id="nuevoNombre">
+
+                    <label for="nuevaProvincia">Provincia</label>
+                    <select id="nuevaProvincia">
+                        <option value="Araba">Araba</option>
+                        <option value="Bizkaia">Bizkaia</option>
+                        <option value="Gipuzkoa">Gipuzkoa</option>
+                        <option value="Nafarroa">Nafarroa</option>
+                    </select>
+
+                    <div class="fila-form">
+                        <div>
+                            <label for="nuevoKm">Km</label>
+                            <input type="number" id="nuevoKm" step="0.1" min="0">
+                        </div>
+                        <div>
+                            <label for="nuevoDesnivel">Desnivel (m)</label>
+                            <input type="number" id="nuevoDesnivel" step="10" min="0">
+                        </div>
+                    </div>
+
+                    <label for="nuevaDificultad">Dificultad</label>
+                    <select id="nuevaDificultad">
+                        <option value="facil">Fácil</option>
+                        <option value="media">Media</option>
+                        <option value="dificil">Difícil</option>
+                    </select>
+
+                    <label for="nuevasEtiquetas">Etiquetas (separadas por comas)</label>
+                    <input type="text" id="nuevasEtiquetas" placeholder="cumbre, bosque, vistas">
+
+                    <p id="errorForm" class="error"></p>
+
+                    <button type="submit">Añadir ruta</button>
+                </form>
+            </section>
+        </aside>
+
+        <!-- ============ CONTENIDO ============ -->
+        <section class="contenido">
+            <div class="barra-resultados">
+                <p id="contador">0 rutas</p>
+                <button type="button" id="btnDestacar">⭐ Destacar la mejor valorada</button>
+            </div>
+
+            <div id="listaRutas" class="lista">
+                <!-- Aquí se pintan las tarjetas (TODO 9) -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- El orden importa: primero los datos, luego la lógica -->
+    <script src="datos.js"></script>
+    <script src="rutas.js"></script>
+</body>
+</html>
