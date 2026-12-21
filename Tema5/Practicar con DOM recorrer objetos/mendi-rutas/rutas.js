@@ -84,7 +84,7 @@ function mediaValoraciones(ruta) {
   let total = valoraciones.reduce((acc, v) => acc + v.nota, 0);
   const totalValoraciones = valoraciones.length;
 
-  return total / totalValoraciones;
+  return Math.round((total / totalValoraciones) * 10) / 10;
 }
 
 /**
@@ -98,7 +98,7 @@ function mediaValoraciones(ruta) {
  */
 function desnivelMaximo(lista) {
   // TODO 2
-  if (lista.length <= 0) return;
+  if (lista.length <= 0) return 0;
   let maximo = lista.reduce((max, r) => Math.max(max, r.desnivel), 0);
   return maximo;
 }
@@ -273,6 +273,7 @@ function siguienteId() {
     }
     return acc;
   }, 0);
+  return idMax + 1;
 }
 
 /* =========================================================
@@ -389,7 +390,6 @@ function pintarEstadisticas(lista) {
   const resultados = calcularEstadisticas(lista);
   estadisticas.textContent = "";
   Object.entries(resultados).forEach(([clave, valor]) => {
-    console.log(nombresStats[clave], valor);
     let li = document.createElement("li");
     li.textContent = `${nombresStats[clave]}: ${valor}`;
     estadisticas.appendChild(li);
@@ -413,6 +413,26 @@ function pintarEstadisticas(lista) {
  */
 function pintarProvincias(lista) {
   // TODO 11
+  graficoProvincias.textContent = "";
+  const conteo = contarPorProvincia(lista);
+  let maxima = 0;
+  Object.entries(conteo).forEach(([provincia, cantidad]) => {
+    if (cantidad > maxima) maxima = cantidad;
+  });
+
+  if (Object.keys(conteo).length === 0) return;
+  Object.entries(conteo).forEach(([provincia, cantidad]) => {
+    const div = document.createElement("div");
+
+    div.classList.add("fila-grafico");
+    const x = (cantidad / maxima) * 100;
+    div.innerHTML = `
+      <span>${provincia}</span>
+        <div class="barra"><div class="barra-relleno" style="width: ${x}%"></div></div>
+        <b>${cantidad}</b>
+    `;
+    graficoProvincias.appendChild(div);
+  });
 }
 
 /**
@@ -503,6 +523,31 @@ btnLimpiar.addEventListener("click", function () {
  */
 listaRutas.addEventListener("click", function (e) {
   // TODO 14
+
+  const tarjeta = e.target.closest(".tarjeta");
+  if (e.target.tagName !== "BUTTON") return;
+  if (tarjeta === null) return;
+
+  const id = Number(tarjeta.dataset.id);
+
+  const ruta = rutas.find((r) => r.id === id);
+
+  const boton = e.target.classList[0];
+
+  switch (boton) {
+    case "btn-hecha":
+      ruta.hecha = !ruta.hecha;
+      break;
+    case "btn-borrar":
+      rutas = rutas.filter((r) => r.id !== id);
+
+      break;
+    case "btn-valorar":
+      const nota = Number(tarjeta.querySelector(".sel-nota").value);
+      ruta.valoraciones.push({ usuario: "yo", nota: nota });
+      break;
+  }
+  refrescar();
 });
 
 /**
@@ -543,6 +588,56 @@ contenedorEtiquetas.addEventListener("click", function (e) {
  */
 formRuta.addEventListener("submit", function (e) {
   // TODO 16
+  e.preventDefault();
+  const nombre =
+    nuevoNombre.value.trim() !== "" ? nuevoNombre.value.trim() : "";
+  const existeNombre = rutas.some(
+    (r) => r.nombre.toLowerCase() === nombre.toLowerCase(),
+  );
+  if (nombre === "") {
+    errorForm.textContent = "El campo nombre debe estar completo";
+    return;
+  }
+  if (existeNombre) {
+    errorForm.textContent = "El nombre de la ruta ya existe";
+    return;
+  }
+  const provincia = nuevaProvincia.value;
+  const km = nuevoKm.value.trim() !== "" ? Number(nuevoKm.value.trim()) : "";
+  if (km === "" || km <= 0) {
+    errorForm.textContent = "Introduce una cantidad de Km válida";
+    return;
+  }
+  const desnivel =
+    nuevoDesnivel.value.trim() !== "" ? Number(nuevoDesnivel.value.trim()) : "";
+  if (desnivel === "" || isNaN(desnivel) || desnivel < 0) {
+    errorForm.textContent = "Introduce un desnivel correcto";
+    return;
+  }
+  const dificultad = nuevaDificultad.value;
+  const etiquetas = nuevasEtiquetas.value.split(",");
+  const arrayEtiquetas = [];
+  etiquetas.forEach((e) => {
+    const etiqueta = e.trim().toLowerCase();
+    if (etiqueta !== "") arrayEtiquetas.push(etiqueta);
+  });
+
+  const nextId = siguienteId();
+  const nuevaRuta = {
+    id: nextId,
+    nombre: nombre,
+    provincia: provincia,
+    km: km,
+    desnivel: desnivel,
+    dificultad: dificultad,
+    etiquetas: arrayEtiquetas,
+    valoraciones: [],
+    hecha: false,
+  };
+  rutas.push(nuevaRuta);
+  errorForm.textContent = "";
+  formRuta.reset();
+  refrescar();
 });
 
 /**
@@ -568,6 +663,8 @@ rangoTamano.addEventListener("input", function () {
  */
 btnModo.addEventListener("click", function () {
   // TODO 18
+  const resultado = document.body.classList.toggle("oscuro");
+  btnModo.textContent = resultado ? "☀️ Modo claro" : "🌙 Modo oscuro";
 });
 
 /**
@@ -584,6 +681,29 @@ btnModo.addEventListener("click", function () {
  */
 btnDestacar.addEventListener("click", function () {
   // TODO 19
+  const filtradas = obtenerRutasFiltradas(rutas);
+  if (filtradas.length === 0) return;
+
+  let mejorRuta = filtradas[0];
+  let mejorMedia = mediaValoraciones(filtradas[0]);
+
+  filtradas.forEach((r) => {
+    const mediaRuta = mediaValoraciones(r);
+    if (mediaRuta > mejorMedia) {
+      mejorRuta = r;
+      mejorMedia = mediaRuta;
+    }
+  });
+
+  idDestacada = mejorRuta.id;
+  setTimeout(() => {
+    idDestacada = null;
+    refrescar();
+  }, 3000);
+  refrescar();
+
+  const tarjeta = listaRutas.querySelector(`[data-id="${mejorRuta.id}"]`);
+  tarjeta.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
 /* ---------------------------------------------------------

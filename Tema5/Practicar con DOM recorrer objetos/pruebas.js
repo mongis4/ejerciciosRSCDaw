@@ -30,7 +30,7 @@ let rutas = [
   },
 ];
 
-const etiquetas = ["cumbre", "roca", "vistas"];
+/* const etiquetas = ["cumbre", "roca", "vistas"];
 
 const etiquetasHTML = etiquetas
   .map((e) => `<span class="tag">#${e}</span>`)
@@ -45,4 +45,15 @@ console.log(estrellas);
 
 const porcentaje = 600 > 0 ? (Number.parseInt(244) * 100) / 600 : 0;
 
-console.log(porcentaje);
+console.log(porcentaje); */
+
+const entrada = "cumbre, roca, vistas,     ";
+
+const etiquetas = entrada.split(",");
+const limpias = [];
+etiquetas.forEach((e) => {
+  const etiqueta = e.trim();
+  if (etiqueta !== "") limpias.push(etiqueta);
+});
+
+console.log(limpias);

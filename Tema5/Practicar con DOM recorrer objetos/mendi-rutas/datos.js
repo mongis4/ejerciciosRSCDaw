@@ -207,3 +207,28 @@ let rutas = [
     hecha: false,
   },
 ];
+
+function mediaValoraciones(ruta) {
+  // TODO 1
+  if (ruta.valoraciones.length <= 0) return 0;
+  let valoraciones = [...ruta.valoraciones];
+
+  let total = valoraciones.reduce((acc, v) => acc + v.nota, 0);
+  const totalValoraciones = valoraciones.length;
+
+  return total / totalValoraciones;
+}
+
+function mejorValorada() {
+  const mejor = ["ruta", 0];
+  rutas.forEach((r) => {
+    const mediaRuta = mediaValoraciones(r);
+    if (mediaRuta > mejor[1]) {
+      mejor[0] = r;
+      mejor[1] = mediaRuta;
+    }
+  });
+  return mejor[0];
+}
+
+console.log(mejorValorada());
