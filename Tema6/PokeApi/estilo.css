@@ -1,0 +1,87 @@
+:root {
+  --separacion: 10px;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+}
+main {
+  max-width: 50vw;
+  background-color: rgb(226, 174, 137);
+  padding: 2vw;
+  border-radius: 5vw;
+}
+
+.fila-grafico {
+  width: 100%;
+  height: 15px;
+  background: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.barra-relleno {
+  height: 100%;
+  background: rgb(24, 32, 131);
+}
+
+#progress-bar {
+  max-width: 100%;
+}
+
+header,
+#botones-accion,
+#bloque-pokemon {
+  padding-bottom: var(--separacion);
+}
+
+#bloque-pokemon {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  text-align: center;
+}
+
+#botones-accion {
+  display: flex;
+  justify-content: space-between;
+}
+
+header {
+  display: flex;
+  justify-content: center;
+  gap: 1vw;
+}
+
+#ataque {
+  font-size: x-large;
+  font-weight: bold;
+  color: red;
+}
+
+.bloque-puntos-entrenador {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Ocultar paneles */
+.oculto {
+  display: none;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+th,
+td {
+  overflow-wrap: break-word;
+  padding: 8px;
+}
+
+th {
+  gap: 5px;
+  border: 1px solid grey;
+}

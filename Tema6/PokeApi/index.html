@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script type="module" src="main.js" defer></script>
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <button type="button" data-target="battle">Battle</button>
+        <button type="button" data-target="team">Team</button>
+        <button type="button" data-target="historic">Historic</button>
+        <button type="button" data-target="import">Import</button>
+      </header>
+      <article>
+        <div id="bloque-pokemon">
+          <div id="ataque"></div>
+          <div id="contenedor"></div>
+          <div id="progress-bar"></div>
+        </div>
+        <div class="oculto" id="bloque-equipo">Equipo</div>
+        <div class="oculto" id="bloque-historico">
+          <table class="oculto" id="historico">
+            <thead>
+              <tr>
+                <th>Date Start</th>
+                <th>Date End</th>
+                <th>PokeName</th>
+                <th>DamageDoneTrainer</th>
+                <th>DamageRecievedTrainer</th>
+                <th>DamageDonePokemon</th>
+                <th>Catch</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div class="oculto" id="bloque-import">Import</div>
+        <div class="botones-accion" id="botones-accion">
+          <button type="button" data-target="escapar">Escapar</button>
+          <button type="button" data-target="atacar">Atacar</button>
+          <button type="button" data-target="capturar">Capturar</button>
+        </div>
+        <div>
+          <div id="progress-bar-entrenador"></div>
+          <div class="bloque-puntos-entrenador">
+            <p id="porcentaje-puntos-entrenador">100%</p>
+            <p id="puntos-entrenador">1000</p>
+          </div>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
